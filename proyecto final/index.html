@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Clasificador de Lesiones Dermatológicas</title>
+<meta name="description" content="Interfaz clínica para clasificación de lesiones de piel - IA asistida" />
+<link rel="stylesheet" href="assets/css/styles.css">
+
+</head>
+<body>
+  <main class="app" role="main" aria-live="polite">
+    <!-- Left -->
+    <section class="left">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">AI</div>
+        <div>
+          <h1>Clasificador de Lesiones Dermatológicas</h1>
+          <p class="lead">Interfaz clínica — soporte para imágenes y cámara</p>
+        </div>
+      </div>
+
+      <div class="card" aria-label="Carga de imagen">
+        <div id="uploadZone" class="upload-zone" tabindex="0" role="button" aria-pressed="false" aria-label="Arrastra una imagen o haz clic para seleccionar">
+          <div class="upload-emoji">📸</div>
+          <div class="upload-title">Arrastra tu imagen o haz clic para seleccionar</div>
+          <div class="upload-sub">Formatos: JPG/PNG • Máx 10 MB </div>
+          <input id="fileInput" type="file" accept="image/*" capture="environment" aria-hidden="true" />
+
+        </div>
+
+        <div class="meta-row" style="margin-top:14px">
+          <div class="hint">Tamaño máximo recomendado: 224×224 / 512×512</div>
+          <div style="display:flex;gap:8px">
+            <button id="btnCamera" class="btn-ghost" title="Abrir cámara (si está disponible)"></button>
+            <button id="btnSelect" class="btn">Seleccionar</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:12px">
+        <div class="card" style="flex:1">
+          <div style="font-weight:700">Consejos rápidos</div>
+          <div style="color:var(--muted);margin-top:8px;font-size:13px">
+            • Ilumina bien la lesión<br>
+            • Evita desenfoque y sombras duras<br>
+            • Incluye una referencia de escala si puedes
+          </div>
+        </div>
+
+        <div class="card" style="width:180px;text-align:center">
+          <div style="font-weight:700">Versión</div>
+          <div style="color:var(--muted);margin-top:6px">v1.0 • Local</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right -->
+    <aside class="right" aria-label="Resultados de la predicción">
+      <div class="preview" id="preview">
+        <img id="previewImg" alt="Vista previa de la lesión" src="" />
+        <div id="emptyPreview" style="text-align:center;color:var(--muted);font-size:14px">
+          <div style="font-size:28px">🖼️</div>
+          <div>Vista previa de la imagen</div>
+        </div>
+      </div>
+
+      <div class="result-head">
+        <div>
+          <div class="result-title">Resultados</div>
+          <div class="sub-muted">Predicción del modelo y recomendaciones</div>
+        </div>
+        <div>
+          <button id="btnReset" class="btn-ghost" title="Limpiar">Limpiar</button>
+        </div>
+      </div>
+
+      <div class="prediction-card" aria-live="polite">
+        <div class="pred-main">
+          <div>
+            <div class="pred-label">Predicción</div>
+            <div id="predClass" class="pred-value">—</div>
+          </div>
+          <div style="text-align:right">
+            <div class="pred-label">Confianza</div>
+            <div id="predPct" class="pred-value">—</div>
+          </div>
+        </div>
+
+        <div class="confidence" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <i id="confFill" style="width:0%"></i>
+        </div>
+      </div>
+
+      <div class="card info" id="infoPanel">
+        <div class="row"><div class="label">Descripción</div><div id="infoDesc" style="color:var(--muted)">—</div></div>
+        <div class="row"><div class="label">Gravedad</div><div id="infoSev" class="chip">—</div></div>
+        <div class="row"><div class="label">Recomendación</div><div id="infoRec" style="color:var(--muted)">—</div></div>
+
+        <div style="margin-top:10px">
+          <div id="top3" class="top3" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="warning">
+        ⚠️ Herramienta de apoyo: no reemplaza diagnóstico médico. Consulta siempre con un profesional.
+      </div>
+
+     
+
+    </aside>
+  </main>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
